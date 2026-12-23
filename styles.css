@@ -10,7 +10,6 @@
   --teal: #99d6bf;
   --violet: #aa8bd2;
   --amber: #e6c887;
-  --rose: #a9a1d5;
   --ember: #aa8bd2;
   --shadow: 0 28px 90px rgba(0, 0, 0, 0.56);
 }
@@ -243,7 +242,7 @@ main,
   white-space: nowrap;
 }
 
-.language-sr-only {
+.visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -313,17 +312,18 @@ main,
   isolation: isolate;
 }
 
-.hero::before {
+.hero-media {
   position: absolute;
-  inset: -7% 0;
+  inset: 0;
   z-index: -2;
-  content: "";
-  background-image:
-    url("assets/furry-temple-hero.png");
-  background-position: center;
-  background-size: cover;
-  transform: translate3d(0, var(--hero-bg-y), 0) scale(1.08);
-  will-change: transform;
+  transform: translateY(var(--hero-bg-y));
+}
+
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
 }
 
 .hero::after {
@@ -337,11 +337,9 @@ main,
 }
 
 .hero-inner,
-.section-grid,
 .features,
 .download,
 .lore,
-.screenshots,
 .faq,
 .site-footer {
   width: min(1180px, calc(100% - 2rem));
@@ -397,13 +395,15 @@ main,
 h1,
 h2,
 h3,
+h4,
 p {
   margin-top: 0;
 }
 
 h1,
 h2,
-h3 {
+h3,
+h4 {
   font-family: "Space Grotesk", Inter, sans-serif;
   line-height: 1.02;
   letter-spacing: 0;
@@ -482,44 +482,10 @@ h3 {
   font-weight: 900;
 }
 
-.status-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-}
-
-.status-row span {
-  padding: 0.45rem 0.65rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgba(34, 33, 55, 0.48);
-  color: #edeafa;
-  backdrop-filter: blur(10px);
-  font-size: 0.86rem;
-  font-weight: 700;
-}
-
 .band {
   padding: 5.5rem 0;
 }
 
-.section-grid {
-  display: grid;
-  grid-template-columns: 0.82fr 1fr;
-  gap: clamp(1.5rem, 6vw, 5rem);
-  align-items: start;
-}
-
-.intro h2 {
-  font-size: clamp(2rem, 3.8vw, 3.4rem);
-  line-height: 1.12;
-}
-
-.intro h2 span {
-  display: block;
-}
-
-.section-copy p,
 .download-panel p,
 .lore-copy p,
 .faq-list p {
@@ -538,17 +504,16 @@ h3 {
   font-weight: 800;
 }
 
-.section-copy p {
-  max-width: 760px;
-  font-size: 1.08rem;
-}
-
 .features {
-  padding: 5rem 0;
+  padding: clamp(3.5rem, 7vw, 5rem) 0;
 }
 
 .section-heading {
   margin-bottom: 1.8rem;
+}
+
+.features > .section-heading {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
 }
 
 .section-heading h2 {
@@ -557,47 +522,28 @@ h3 {
   text-wrap: balance;
 }
 
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+.feature-section + .feature-section {
+  margin-top: clamp(3.5rem, 7vw, 5.5rem);
 }
 
-.feature-card {
-  min-height: 250px;
-  padding: 1.2rem;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--panel);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
+.feature-heading {
+  max-width: 76ch;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
 }
 
-.feature-card p {
+.feature-heading h3 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.65rem, 3.3vw, 2.6rem);
+  line-height: 1.1;
+}
+
+.feature-heading p {
+  margin-bottom: 0;
   color: var(--muted);
 }
 
-.feature-mark {
-  display: block;
-  width: 46px;
-  height: 46px;
-  margin-bottom: 1.8rem;
-  border-radius: 8px;
-}
-
-.feature-card.teal .feature-mark {
-  background: linear-gradient(135deg, var(--teal), rgba(153, 214, 191, 0.12));
-}
-
-.feature-card.violet .feature-mark {
-  background: linear-gradient(135deg, var(--violet), rgba(170, 139, 210, 0.12));
-}
-
-.feature-card.amber .feature-mark {
-  background: linear-gradient(135deg, var(--amber), rgba(230, 200, 135, 0.12));
-}
-
-.feature-card.rose .feature-mark {
-  background: linear-gradient(135deg, var(--rose), rgba(169, 161, 213, 0.12));
+.feature-heading p + p {
+  margin-top: 0.75rem;
 }
 
 .download-panel {
@@ -695,18 +641,19 @@ h3 {
   padding: 1.25rem;
 }
 
-.screenshots {
-  padding: 5rem 0;
-}
-
-.gallery-note {
-  color: var(--muted);
-}
-
 .screenshot-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.station-gallery {
+  /* Match the image heights using the landscape and phone aspect ratios. */
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 0.41fr);
+}
+
+.social-gallery {
+  grid-template-columns: repeat(2, minmax(0, 0.42fr)) minmax(0, 1fr);
 }
 
 .screenshot-card {
@@ -759,18 +706,18 @@ h3 {
   padding: 1rem 1.1rem;
 }
 
-.screenshot-category {
-  margin-bottom: 0.35rem;
-  color: var(--muted);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+.portrait-shot .screenshot-link img {
+  aspect-ratio: auto 540 / 726;
 }
 
-.screenshot-card h3 {
+.station-gallery .portrait-shot .screenshot-link img {
+  aspect-ratio: auto 745 / 1018;
+}
+
+.screenshot-card h4 {
   margin-bottom: 0;
   font-size: 1.15rem;
+  line-height: 1.25;
 }
 
 .screenshot-open {
@@ -884,7 +831,6 @@ h3 {
   }
 
   .hero-inner,
-  .section-grid,
   .download-panel,
   .lore {
     grid-template-columns: 1fr;
@@ -894,20 +840,32 @@ h3 {
     min-height: 88vh;
     padding: 11rem 0 5rem;
   }
+}
 
-  .feature-grid {
+@media (max-width: 700px) {
+  .station-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .station-gallery .portrait-shot {
+    width: min(100%, 16rem);
+  }
+
+  .screenshot-grid.social-gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .social-gallery .screenshot-card:last-child {
+    grid-column: 1 / -1;
   }
 }
 
 @media (max-width: 580px) {
   .site-header,
   .hero-inner,
-  .section-grid,
   .features,
   .download,
   .lore,
-  .screenshots,
   .faq,
   .site-footer {
     width: min(100% - 1rem, 1180px);
@@ -965,8 +923,7 @@ h3 {
   }
 
   .hero-actions,
-  .button,
-  .status-row {
+  .button {
     width: 100%;
   }
 
@@ -979,7 +936,6 @@ h3 {
     padding: 11rem 0 4.5rem;
   }
 
-  .feature-grid,
   .screenshot-grid {
     grid-template-columns: 1fr;
   }
@@ -1006,7 +962,8 @@ h3 {
 }
 
 /* Furry Temple: shared moon-menu palette, existing site layout and controls. */
-section[id] {
+section[id],
+#screenshots {
   scroll-margin-top: 110px;
 }
 
@@ -1026,17 +983,7 @@ section[id] {
   background: #27263b;
 }
 
-.feature-mark {
-  display: grid;
-  place-items: center;
-  color: #1b1a2d;
-}
-
-.feature-mark svg {
-  width: 27px;
-  height: 27px;
-}
-
+.lore-copy p a,
 .faq-list p a {
   color: #d4beef;
   text-decoration: underline;
@@ -1044,14 +991,15 @@ section[id] {
 }
 
 @media (max-width: 900px) {
-  section[id] {
+  section[id],
+  #screenshots {
     scroll-margin-top: 165px;
   }
 }
 
 @media (max-width: 580px) {
-  .hero::before {
-    background-position: 65% center;
+  .hero-media img {
+    object-position: 58% center;
   }
 
   .hero::after {

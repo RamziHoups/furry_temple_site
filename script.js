@@ -35,15 +35,25 @@ const screenshotViewerImage = document.getElementById("screenshotViewerImage");
 const screenshotViewerTitle = document.getElementById("screenshotViewerTitle");
 
 if (screenshotViewer && screenshotViewerImage && screenshotViewerTitle) {
+  let activeScreenshot = null;
+
+  function syncScreenshotText() {
+    if (!activeScreenshot) return;
+    screenshotViewerImage.alt = activeScreenshot.querySelector("img").alt;
+    screenshotViewerTitle.textContent = activeScreenshot.closest("figure").querySelector("figcaption").firstElementChild.textContent;
+  }
+
+  document.addEventListener("site-language-changed", syncScreenshotText);
+
   document.querySelectorAll(".screenshot-link").forEach((link) => {
     link.addEventListener("click", (event) => {
       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       if (typeof screenshotViewer.showModal !== "function") return;
 
       event.preventDefault();
+      activeScreenshot = link;
       screenshotViewerImage.src = link.href;
-      screenshotViewerImage.alt = link.querySelector("img").alt;
-      screenshotViewerTitle.textContent = link.closest("figure").querySelector("h3").textContent;
+      syncScreenshotText();
       screenshotViewer.showModal();
       document.documentElement.classList.add("screenshot-open");
     });
@@ -54,6 +64,7 @@ if (screenshotViewer && screenshotViewerImage && screenshotViewerTitle) {
   });
 
   screenshotViewer.addEventListener("close", () => {
+    activeScreenshot = null;
     document.documentElement.classList.remove("screenshot-open");
     screenshotViewerImage.removeAttribute("src");
   });

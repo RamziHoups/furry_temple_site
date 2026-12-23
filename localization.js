@@ -89,6 +89,8 @@ async function renderSiteLanguage(language) {
     if (attribute) element.setAttribute(attribute, value);
     else element.textContent = value;
   }
+
+  document.dispatchEvent(new Event("site-language-changed"));
 }
 
 function closeLanguageMenuAndFocusTrigger() {
